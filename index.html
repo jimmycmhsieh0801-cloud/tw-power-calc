@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="zh-Hant-TW">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-71C7MD759Q"></script>
-  <script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-71C7MD759Q"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -17,15 +18,15 @@
       }
     });
   </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 台電電費級距試算器 × 家電耗電與租屋電費計算機</title>
-  <meta name="description" content="免費 2026 最新台電住宅累進電價試算！支援夏月／非夏月、單月／雙月帳單、租屋一度 5 元差額比較，以及除濕機、電暖器等家電每日電費與節能回本計算。" />
-  <meta name="keywords" content="台電電費試算,2026電價表,租屋電費計算,除濕機電費,電暖器耗電量,一度電多少錢,瓦數換算電費" />
-  <meta property="og:title" content="2026 台電電費級距試算器 × 家電耗電計算機" />
-  <meta property="og:description" content="秒算台電 6 段累進電價、租屋一度 5 元差多少、除濕機與電暖器開一整天要幾塊錢。" />
-  <meta property="og:type" content="website" />
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2026 台電電費級距試算器 × 家電耗電與租屋電費計算機</title>
+<meta content="免費 2026 最新台電住宅累進電價試算！支援夏月／非夏月、單月／雙月帳單、租屋一度 5 元差額比較，以及除濕機、電暖器等家電每日電費與節能回本計算。" name="description"/>
+<meta content="台電電費試算,2026電價表,租屋電費計算,除濕機電費,電暖器耗電量,一度電多少錢,瓦數換算電費" name="keywords"/>
+<meta content="2026 台電電費級距試算器 × 家電耗電計算機" property="og:title"/>
+<meta content="秒算台電 6 段累進電價、租屋一度 5 元差多少、除濕機與電暖器開一整天要幾塊錢。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -39,7 +40,7 @@
     }
   }
   </script>
-  <style>
+<style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
@@ -320,216 +321,200 @@
       margin-top: 28px;
     }
   </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4296280593601685" crossorigin="anonymous"></script>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="badge">依據台電現行住宅表燈非營業用累進電價</div>
-      <h1>2026 台電電費試算器 × 家電耗電計算機</h1>
-      <p>秒算夏月／非夏月累進電費、租屋一度 5 元差額，以及除濕機、電暖器開一整天要多少錢</p>
-    </header>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="bill">1. 帳單級距 & 租屋對比</button>
-      <button class="tab-btn" data-tab="appliance">2. 單一電器耗電實算</button>
-    </div>
-
-    <!-- Tab 1: Bill Calculator -->
-    <section id="tab-bill" class="card">
-      <div class="grid-2">
-        <div>
-          <label for="kwhInput">本期總用電度數（度 / kWh）</label>
-          <input type="number" id="kwhInput" value="450" min="0" max="50000" step="1" />
-        </div>
-        <div>
-          <label for="landlordRate">房東計價（租屋比較用，元/度）</label>
-          <input type="number" id="landlordRate" value="5.5" min="1" max="20" step="0.1" />
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div>
-          <label>計費週期</label>
-          <div class="pill-group" id="cycleGroup">
-            <button type="button" class="pill active" data-cycle="2">雙月帳單（一般住宅）</button>
-            <button type="button" class="pill" data-cycle="1">單月計費</button>
-          </div>
-        </div>
-        <div>
-          <label>電價季節</label>
-          <div class="pill-group" id="seasonGroup">
-            <button type="button" class="pill active" data-season="non_summer">非夏月（10月～5月）</button>
-            <button type="button" class="pill" data-season="summer">夏月（6月～9月）</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="result-box">
-        <div class="result-grid">
-          <div class="metric">
-            <div class="label">台電實際應繳總額</div>
-            <div class="value highlight" id="taipowerTotal">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">台電平均每度電價</div>
-            <div class="value" id="taipowerAvg">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">若依房東計價總額</div>
-            <div class="value warn" id="landlordTotal">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">與台電實算價差</div>
-            <div class="value" id="billDiff">--</div>
-          </div>
-        </div>
-
-        <table id="breakdownTable">
-          <thead>
-            <tr>
-              <th>級距區間</th>
-              <th>適用度數</th>
-              <th>單價</th>
-              <th>小計</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Tab 2: Appliance Calculator -->
-    <section id="tab-appliance" class="card hidden">
-      <label>快速帶入常見家電功率（W）</label>
-      <div class="preset-chips" id="appliancePresets">
-        <button type="button" class="chip" data-watts="180" data-hours="8">一級能效除濕機 (180W)</button>
-        <button type="button" class="chip" data-watts="1200" data-hours="4">陶瓷電暖器 (1200W)</button>
-        <button type="button" class="chip" data-watts="1500" data-hours="4">葉片式電暖器 (1500W)</button>
-        <button type="button" class="chip" data-watts="750" data-hours="8">變頻冷暖氣 (750W)</button>
-        <button type="button" class="chip" data-watts="450" data-hours="6">桌上型電腦 (450W)</button>
-        <button type="button" class="chip" data-watts="1200" data-hours="0.25">吹風機 (1200W)</button>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label for="wattsInput">電器消耗功率（瓦特 W）</label>
-          <input type="number" id="wattsInput" value="1200" min="1" max="20000" step="10" />
-        </div>
-        <div>
-          <label for="hoursInput">每天使用時數（小時）</label>
-          <input type="number" id="hoursInput" value="4" min="0.1" max="24" step="0.5" />
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div>
-          <label for="unitPriceInput">套用每度電價（元/度）</label>
-          <input type="number" id="unitPriceInput" value="3.5" min="1" max="15" step="0.1" />
-        </div>
-        <div>
-          <label for="dutyCycleInput">實際運轉比例（壓縮機/溫控走走停停）</label>
-          <select id="dutyCycleInput">
-            <option value="1">100% 全速連續運轉（如傳統電暖器、吹風機）</option>
-            <option value="0.7" selected>70% 一般溫控間歇運轉（如除濕機、冰箱）</option>
-            <option value="0.5">50% 變頻恆溫低頻維持（如變頻冷暖氣）</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="result-box">
-        <div class="result-grid">
-          <div class="metric">
-            <div class="label">每日耗電度數</div>
-            <div class="value" id="appDailyKwh">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">每日電費</div>
-            <div class="value highlight" id="appDailyCost">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">每月電費（30天）</div>
-            <div class="value warn" id="appMonthlyCost">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">一季電費（90天）</div>
-            <div class="value" id="appSeasonCost">--</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Monetization / Gear Section -->
-    <section class="card gear-section">
-      <h2>電費抓漏與省電實戰裝備推薦</h2>
-      <p class="sub">想知道家裡哪台舊電器是吃電怪獸？用計電插座實測瓦數，或升級一級能效家電最快半年就能靠省下的電費回本。（含合作推廣連結）</p>
-      <div class="gear-grid" id="gearGrid"></div>
-    </section>
-
-    <!-- SEO Guide & FAQ Section -->
-    <article class="card seo-section">
-      <h2>2026 台電電價級距表與省電懶人包</h2>
-      <p>台灣電力公司住宅用電（表燈非營業用）採用「分段累進計費」，用電度數越高、超過級距的部分單價越貴。一般家庭為「兩個月收費一次」，因此雙月帳單的每一段級距度數上限都會乘以 2。</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>單月用電分段（雙月帳單 ×2）</th>
-            <th>夏月（6/1～9/30）</th>
-            <th>非夏月（10/1～5/31）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>120 度以下（雙月 240 度以下）</td><td>1.78 元/度</td><td>1.78 元/度</td></tr>
-          <tr><td>121 ～ 330 度（雙月 241～660 度）</td><td>2.55 元/度</td><td>2.26 元/度</td></tr>
-          <tr><td>331 ～ 500 度（雙月 661～1000 度）</td><td>3.80 元/度</td><td>3.13 元/度</td></tr>
-          <tr><td>501 ～ 700 度（雙月 1001～1400 度）</td><td>5.14 元/度</td><td>4.24 元/度</td></tr>
-          <tr><td>701 ～ 1000 度（雙月 1401～2000 度）</td><td>6.44 元/度</td><td>5.27 元/度</td></tr>
-          <tr><td>1001 度以上（雙月 2001 度以上）</td><td>8.86 元/度</td><td>7.03 元/度</td></tr>
-        </tbody>
-      </table>
-
-      <h3>常見高耗電家電電費比較（以每度 3.5 元估算）</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>家電類型</th>
-            <th>常見功率</th>
-            <th>每日使用</th>
-            <th>每月耗電度數</th>
-            <th>每月約略電費</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>一級能效除濕機（70%運轉）</td><td>180W</td><td>8 小時</td><td>30.2 度</td><td>約 NT$ 106</td></tr>
-          <tr><td>變頻冷暖氣（50%低頻）</td><td>750W</td><td>8 小時</td><td>90.0 度</td><td>約 NT$ 315</td></tr>
-          <tr><td>PTC 陶瓷電暖器（全速）</td><td>1200W</td><td>4 小時</td><td>144.0 度</td><td>約 NT$ 504</td></tr>
-          <tr><td>葉片式電暖器（全速）</td><td>1500W</td><td>4 小時</td><td>180.0 度</td><td>約 NT$ 630</td></tr>
-        </tbody>
-      </table>
-
-      <h3>租屋與家電電費常見問題 (FAQ)</h3>
-      <div class="faq-item">
-        <div class="faq-q">Q1：除濕機開一整天（24 小時）電費要多少錢？</div>
-        <p>以消耗功率 180W 的一級能效除濕機為例，壓縮機並非 24 小時滿載，設定濕度到達後會自動停機或送風（約 70% 運轉比例）：<code>0.18 kW × 24 小時 × 0.7 ≈ 3.02 度/天</code>。若以非夏月平均每度 3.5 元計算，開一整天約 <strong>NT$ 10.6</strong>，比想像中省電許多。</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Q2：房東收一度 5 元或 5.5 元，跟台電實際電費差多少？</div>
-        <p>若單月用電在 330 度以下，台電非夏月平均每度僅約 1.78～2.26 元，房東收一度 5.5 元等於多收超過一倍。你可以使用上方「帳單級距 & 租屋對比」試算工具，直接算出雙月與單月的實際差額。</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Q3：陶瓷電暖器跟葉片式電暖器哪個比較省電？</div>
-        <p>兩者都屬於純電阻式加熱（發熱效率接近 1:1），耗電量主要看標示瓦數與是否具備溫控自動斷電。若只需書桌或床邊局部升溫，選擇較低瓦數或有恆溫感測的 PTC 陶瓷電暖器較不易整晚全速空燒；若要全室恆溫且家中有長輩，則可考慮變頻冷暖氣（熱泵原理），省電效率比傳統電暖器高出 2～3 倍。</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Q4：懷疑家裡有「吃電怪獸」怎麼抓出來？</div>
-        <p>老舊冰箱壓縮機老化、24 小時開機的傳統電熱水瓶、或未拔插頭的待機機上盒常是電費暴增的主因。建議使用有電量統計功能的 <strong>Wi-Fi 智慧計電插座</strong> 輪流插上測量 24 小時實際度數，抓出異常耗電家電。</p>
-      </div>
-    
-      <p style="margin-top:14px;padding:10px 12px;background:#f0f9ff;border-left:4px solid #0284c7;border-radius:6px;">📖 <strong>延伸閱讀：</strong><a href="https://jimmycmhsieh0801-cloud.github.io/guide-power-bill-summer-tiers-2026.html" style="color:#0369a1;font-weight:700;">2026 台電累進電價級距實算與分租套房一度電上限攻略 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-appliance-subsidy-3000-tax-2000-deadline-2026.html" style="color:#0369a1;font-weight:700;">冷氣／冰箱汰舊換新 3,000＋貨物稅退稅 2,000（合計 5,000 元）申請攻略 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-aircon-room-sizing-kw-btu-2026.html" style="color:#0369a1;font-weight:700;">房間坪數冷氣噸數 kW／BTU 對照表 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-rent-tax-deduction-180k-subsidy-2026.html" style="color:#0369a1;font-weight:700;">租屋族 18 萬房租扣除額與租屋補貼雙領攻略 →</a></p>
-    </article>
-
-    <script type="application/ld+json">
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4296280593601685"></script>
+<link href="/assets/theme.v2.css" rel="stylesheet"/><meta content="https://jimmycmhsieh0801-cloud.github.io/assets/og/og-house.v1.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/></head>
+<body class="tw-ui-v2 tw-ui-calc"><!-- TW-NAV:START --><!-- TW-NAV:START --><nav aria-label="主導覽列" class="tw-ui-nav"><div class="tw-ui-nav-inner"><a class="tw-ui-brand" href="https://jimmycmhsieh0801-cloud.github.io/"><span class="tw-ui-brand-mark">TW</span>台灣實用計算機工具箱</a><div class="tw-ui-links"><a href="https://jimmycmhsieh0801-cloud.github.io/">全部工具</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/">蝦皮試算</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-mortgage-calc/">房貸試算</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-income-tax-calc/">所得稅</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-labor-pension-calc/">勞退自提</a><a href="https://jimmycmhsieh0801-cloud.github.io/#guideList">深度攻略</a></div></div></nav><!-- TW-NAV:END --><!-- TW-NAV:END -->
+<div class="container">
+<header>
+<div class="badge">依據台電現行住宅表燈非營業用累進電價</div>
+<h1>2026 台電電費試算器 × 家電耗電計算機</h1>
+<p>秒算夏月／非夏月累進電費、租屋一度 5 元差額，以及除濕機、電暖器開一整天要多少錢</p>
+</header>
+<div class="tabs">
+<button class="tab-btn active" data-tab="bill">1. 帳單級距 &amp; 租屋對比</button>
+<button class="tab-btn" data-tab="appliance">2. 單一電器耗電實算</button>
+</div>
+<!-- Tab 1: Bill Calculator -->
+<section class="card" id="tab-bill"><div class="tw-ui-calc-split"><div class="tw-ui-calc-inputs">
+<div class="grid-2">
+<div>
+<label for="kwhInput">本期總用電度數（度 / kWh）</label>
+<input id="kwhInput" max="50000" min="0" step="1" type="number" value="450"/>
+</div>
+<div>
+<label for="landlordRate">房東計價（租屋比較用，元/度）</label>
+<input id="landlordRate" max="20" min="1" step="0.1" type="number" value="5.5"/>
+</div>
+</div>
+<div class="grid-2" style="margin-top: 14px;">
+<div>
+<label>計費週期</label>
+<div class="pill-group" id="cycleGroup">
+<button class="pill active" data-cycle="2" type="button">雙月帳單（一般住宅）</button>
+<button class="pill" data-cycle="1" type="button">單月計費</button>
+</div>
+</div>
+<div>
+<label>電價季節</label>
+<div class="pill-group" id="seasonGroup">
+<button class="pill active" data-season="non_summer" type="button">非夏月（10月～5月）</button>
+<button class="pill" data-season="summer" type="button">夏月（6月～9月）</button>
+</div>
+</div>
+</div>
+</div><div class="tw-ui-calc-result"><div class="result-box">
+<div class="result-grid">
+<div class="metric">
+<div class="label">台電實際應繳總額</div>
+<div class="value highlight" id="taipowerTotal">--</div>
+</div>
+<div class="metric">
+<div class="label">台電平均每度電價</div>
+<div class="value" id="taipowerAvg">--</div>
+</div>
+<div class="metric">
+<div class="label">若依房東計價總額</div>
+<div class="value warn" id="landlordTotal">--</div>
+</div>
+<div class="metric">
+<div class="label">與台電實算價差</div>
+<div class="value" id="billDiff">--</div>
+</div>
+</div>
+<table id="breakdownTable">
+<thead>
+<tr>
+<th>級距區間</th>
+<th>適用度數</th>
+<th>單價</th>
+<th>小計</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div></div></section>
+<!-- Tab 2: Appliance Calculator -->
+<section class="card hidden" id="tab-appliance">
+<label>快速帶入常見家電功率（W）</label>
+<div class="preset-chips" id="appliancePresets">
+<button class="chip" data-hours="8" data-watts="180" type="button">一級能效除濕機 (180W)</button>
+<button class="chip" data-hours="4" data-watts="1200" type="button">陶瓷電暖器 (1200W)</button>
+<button class="chip" data-hours="4" data-watts="1500" type="button">葉片式電暖器 (1500W)</button>
+<button class="chip" data-hours="8" data-watts="750" type="button">變頻冷暖氣 (750W)</button>
+<button class="chip" data-hours="6" data-watts="450" type="button">桌上型電腦 (450W)</button>
+<button class="chip" data-hours="0.25" data-watts="1200" type="button">吹風機 (1200W)</button>
+</div>
+<div class="grid-2">
+<div>
+<label for="wattsInput">電器消耗功率（瓦特 W）</label>
+<input id="wattsInput" max="20000" min="1" step="10" type="number" value="1200"/>
+</div>
+<div>
+<label for="hoursInput">每天使用時數（小時）</label>
+<input id="hoursInput" max="24" min="0.1" step="0.5" type="number" value="4"/>
+</div>
+</div>
+<div class="grid-2" style="margin-top: 14px;">
+<div>
+<label for="unitPriceInput">套用每度電價（元/度）</label>
+<input id="unitPriceInput" max="15" min="1" step="0.1" type="number" value="3.5"/>
+</div>
+<div>
+<label for="dutyCycleInput">實際運轉比例（壓縮機/溫控走走停停）</label>
+<select id="dutyCycleInput">
+<option value="1">100% 全速連續運轉（如傳統電暖器、吹風機）</option>
+<option selected="" value="0.7">70% 一般溫控間歇運轉（如除濕機、冰箱）</option>
+<option value="0.5">50% 變頻恆溫低頻維持（如變頻冷暖氣）</option>
+</select>
+</div>
+</div>
+<div class="result-box">
+<div class="result-grid">
+<div class="metric">
+<div class="label">每日耗電度數</div>
+<div class="value" id="appDailyKwh">--</div>
+</div>
+<div class="metric">
+<div class="label">每日電費</div>
+<div class="value highlight" id="appDailyCost">--</div>
+</div>
+<div class="metric">
+<div class="label">每月電費（30天）</div>
+<div class="value warn" id="appMonthlyCost">--</div>
+</div>
+<div class="metric">
+<div class="label">一季電費（90天）</div>
+<div class="value" id="appSeasonCost">--</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Monetization / Gear Section -->
+<section class="card gear-section">
+<h2>電費抓漏與省電實戰裝備推薦</h2>
+<p class="sub">想知道家裡哪台舊電器是吃電怪獸？用計電插座實測瓦數，或升級一級能效家電最快半年就能靠省下的電費回本。（含合作推廣連結）</p>
+<div class="gear-grid" id="gearGrid"></div>
+</section>
+<!-- SEO Guide & FAQ Section -->
+<article class="card seo-section">
+<h2>2026 台電電價級距表與省電懶人包</h2>
+<p>台灣電力公司住宅用電（表燈非營業用）採用「分段累進計費」，用電度數越高、超過級距的部分單價越貴。一般家庭為「兩個月收費一次」，因此雙月帳單的每一段級距度數上限都會乘以 2。</p>
+<table>
+<thead>
+<tr>
+<th>單月用電分段（雙月帳單 ×2）</th>
+<th>夏月（6/1～9/30）</th>
+<th>非夏月（10/1～5/31）</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>120 度以下（雙月 240 度以下）</td><td>1.78 元/度</td><td>1.78 元/度</td></tr>
+<tr><td>121 ～ 330 度（雙月 241～660 度）</td><td>2.55 元/度</td><td>2.26 元/度</td></tr>
+<tr><td>331 ～ 500 度（雙月 661～1000 度）</td><td>3.80 元/度</td><td>3.13 元/度</td></tr>
+<tr><td>501 ～ 700 度（雙月 1001～1400 度）</td><td>5.14 元/度</td><td>4.24 元/度</td></tr>
+<tr><td>701 ～ 1000 度（雙月 1401～2000 度）</td><td>6.44 元/度</td><td>5.27 元/度</td></tr>
+<tr><td>1001 度以上（雙月 2001 度以上）</td><td>8.86 元/度</td><td>7.03 元/度</td></tr>
+</tbody>
+</table>
+<h3>常見高耗電家電電費比較（以每度 3.5 元估算）</h3>
+<table>
+<thead>
+<tr>
+<th>家電類型</th>
+<th>常見功率</th>
+<th>每日使用</th>
+<th>每月耗電度數</th>
+<th>每月約略電費</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>一級能效除濕機（70%運轉）</td><td>180W</td><td>8 小時</td><td>30.2 度</td><td>約 NT$ 106</td></tr>
+<tr><td>變頻冷暖氣（50%低頻）</td><td>750W</td><td>8 小時</td><td>90.0 度</td><td>約 NT$ 315</td></tr>
+<tr><td>PTC 陶瓷電暖器（全速）</td><td>1200W</td><td>4 小時</td><td>144.0 度</td><td>約 NT$ 504</td></tr>
+<tr><td>葉片式電暖器（全速）</td><td>1500W</td><td>4 小時</td><td>180.0 度</td><td>約 NT$ 630</td></tr>
+</tbody>
+</table>
+<h3>租屋與家電電費常見問題 (FAQ)</h3>
+<div class="faq-item">
+<div class="faq-q">Q1：除濕機開一整天（24 小時）電費要多少錢？</div>
+<p>以消耗功率 180W 的一級能效除濕機為例，壓縮機並非 24 小時滿載，設定濕度到達後會自動停機或送風（約 70% 運轉比例）：<code>0.18 kW × 24 小時 × 0.7 ≈ 3.02 度/天</code>。若以非夏月平均每度 3.5 元計算，開一整天約 <strong>NT$ 10.6</strong>，比想像中省電許多。</p>
+</div>
+<div class="faq-item">
+<div class="faq-q">Q2：房東收一度 5 元或 5.5 元，跟台電實際電費差多少？</div>
+<p>若單月用電在 330 度以下，台電非夏月平均每度僅約 1.78～2.26 元，房東收一度 5.5 元等於多收超過一倍。你可以使用上方「帳單級距 &amp; 租屋對比」試算工具，直接算出雙月與單月的實際差額。</p>
+</div>
+<div class="faq-item">
+<div class="faq-q">Q3：陶瓷電暖器跟葉片式電暖器哪個比較省電？</div>
+<p>兩者都屬於純電阻式加熱（發熱效率接近 1:1），耗電量主要看標示瓦數與是否具備溫控自動斷電。若只需書桌或床邊局部升溫，選擇較低瓦數或有恆溫感測的 PTC 陶瓷電暖器較不易整晚全速空燒；若要全室恆溫且家中有長輩，則可考慮變頻冷暖氣（熱泵原理），省電效率比傳統電暖器高出 2～3 倍。</p>
+</div>
+<div class="faq-item">
+<div class="faq-q">Q4：懷疑家裡有「吃電怪獸」怎麼抓出來？</div>
+<p>老舊冰箱壓縮機老化、24 小時開機的傳統電熱水瓶、或未拔插頭的待機機上盒常是電費暴增的主因。建議使用有電量統計功能的 <strong>Wi-Fi 智慧計電插座</strong> 輪流插上測量 24 小時實際度數，抓出異常耗電家電。</p>
+</div>
+<p style="margin-top:14px;padding:10px 12px;background:#f0f9ff;border-left:4px solid #0284c7;border-radius:6px;">📖 <strong>延伸閱讀：</strong><a href="https://jimmycmhsieh0801-cloud.github.io/guide-power-bill-summer-tiers-2026.html" style="color:#0369a1;font-weight:700;">2026 台電累進電價級距實算與分租套房一度電上限攻略 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-appliance-subsidy-3000-tax-2000-deadline-2026.html" style="color:#0369a1;font-weight:700;">冷氣／冰箱汰舊換新 3,000＋貨物稅退稅 2,000（合計 5,000 元）申請攻略 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-aircon-room-sizing-kw-btu-2026.html" style="color:#0369a1;font-weight:700;">房間坪數冷氣噸數 kW／BTU 對照表 →</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/guide-rent-tax-deduction-180k-subsidy-2026.html" style="color:#0369a1;font-weight:700;">租屋族 18 萬房租扣除額與租屋補貼雙領攻略 →</a></p>
+</article>
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -561,15 +546,12 @@
       ]
     }
     </script>
-
-    
-        <footer>
-      <p>註：本試算表依台灣電力公司住宅表燈非營業用累進電價公式計算，不含流動電費以外之特殊違約金或時間電價方案。實際帳單以台電公司開立為準。 ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/privacy.html">隱私權政策</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/about.html">關於本站</a></p>
-      <div class="cross-nav" style="margin:12px auto;font-size:0.84rem;line-height:1.9;"><strong>🔥 熱門免費試算工具（共 21 站）：</strong><a href="https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/">蝦皮賣家毛利試算</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-nhi-supplement-calc/">二代健保2.11%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-severance-calc/">資遣費與失業給付</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-bank-interest-calc/">2026高利活存</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-stock-fee-calc/">台股2折手續費</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-labor-pension-calc/">勞退自提6%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-income-tax-calc/">2026所得稅</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-mortgage-calc/">房貸寬限期</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-power-calc/">台電電費</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/">🏠 全部 21 站總目錄</a></div>
-    </footer>
-  </div>
-
-  <script src="affiliate_config.js"></script>
-  <script src="app.js"></script>
+<footer>
+<p>註：本試算表依台灣電力公司住宅表燈非營業用累進電價公式計算，不含流動電費以外之特殊違約金或時間電價方案。實際帳單以台電公司開立為準。 ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/privacy.html">隱私權政策</a> ｜ <a href="https://jimmycmhsieh0801-cloud.github.io/about.html">關於本站</a></p>
+<div class="cross-nav" style="margin:12px auto;font-size:0.84rem;line-height:1.9;"><strong>🔥 熱門免費試算工具（共 21 站）：</strong><a href="https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/">蝦皮賣家毛利試算</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-nhi-supplement-calc/">二代健保2.11%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-severance-calc/">資遣費與失業給付</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-bank-interest-calc/">2026高利活存</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-stock-fee-calc/">台股2折手續費</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-labor-pension-calc/">勞退自提6%</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-income-tax-calc/">2026所得稅</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-mortgage-calc/">房貸寬限期</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/tw-power-calc/">台電電費</a> · <a href="https://jimmycmhsieh0801-cloud.github.io/">🏠 全部 21 站總目錄</a></div>
+</footer>
+</div>
+<script src="affiliate_config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
